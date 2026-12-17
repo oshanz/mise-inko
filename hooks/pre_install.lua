@@ -3,6 +3,9 @@
 --- @return table Version and download information
 function PLUGIN:PreInstall(ctx)
     local version = ctx.version
+    if not version:match("^%d+%.%d+%.%d+$") then
+        error("Refusing to install an invalid Inko version: " .. version)
+    end
 
     return {
         version = version,
