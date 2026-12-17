@@ -3,6 +3,11 @@
 --- @param ctx {rootPath: string, runtimeVersion: string, sdkInfo: table} Context
 function PLUGIN:PostInstall(ctx)
     local path = ctx.sdkInfo[PLUGIN.name].path
+
+    -- Every value is interpolated into shell commands, so refuse anything but a plain absolute path.
+    if not path:match("^/[%w%._/%-]+$") then
+        error("Refusing to install into an unsafe path: " .. path)
+    end
     local std = path .. "/lib/inko/std"
     local rt = path .. "/lib/inko/runtime"
 
