@@ -19,7 +19,16 @@ function PLUGIN:PostInstall(ctx)
         end
     end
 
-    sh("mkdir -p '" .. src .. "' && cd '" .. path .. "' && find . -mindepth 1 -maxdepth 1 ! -name .src -exec mv {} '" .. src .. "'/ \\;", "Failed to stage the Inko source")
+    sh(
+        "mkdir -p '"
+            .. src
+            .. "' && cd '"
+            .. path
+            .. "' && find . -mindepth 1 -maxdepth 1 ! -name .src -exec mv {} '"
+            .. src
+            .. "'/ \\;",
+        "Failed to stage the Inko source"
+    )
 
     sh(
         "cd '" .. src .. "' && INKO_STD='" .. std .. "' INKO_RT='" .. rt .. "' cargo build --release --locked",
