@@ -2,17 +2,18 @@
 #MISE description="Run plugin tests - install and execute tool"
 set -euo pipefail
 
-mise plugin link --force <TOOL> .
+VERSION="${INKO_TEST_VERSION:-0.22.0}"
+
+mise plugin link --force inko .
 mise cache clear
-mise install <TOOL>@1.0.0
+mise install "inko@${VERSION}"
 
-# Capture and display the output while also verifying it
-output=$(mise exec "<TOOL>@1.0.0" -- "<TOOL>" --version)
-echo "<TOOL> output: $output"
+output=$(mise exec "inko@${VERSION}" -- inko --version)
+echo "inko output: $output"
 
-if echo "$output" | grep -q '<TOOL>@1.0.0'; then
+if echo "$output" | grep -q "${VERSION}"; then
     echo "✓ Tests passed"
 else
-    echo "✗ Test failed: expected version <TOOL>@1.0.0"
+    echo "✗ Test failed: expected version ${VERSION}"
     exit 1
 fi
