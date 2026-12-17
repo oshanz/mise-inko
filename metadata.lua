@@ -8,5 +8,5 @@ PLUGIN = { -- luacheck: ignore
     description = "A mise tool plugin for the Inko programming language (mise equivalent of ivm)",
     author = "Oshan Wisumperuma",
     license = "MIT",
-    homepage = "https://github.com/oz/mise-inko",
+    homepage = "https://github.com/oshanz/mise-inko",
 }

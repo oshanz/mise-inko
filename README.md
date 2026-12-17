@@ -13,7 +13,7 @@ Rust (`cargo`), a C toolchain and the LLVM version Inko requires (18 for 0.22), 
 ## Usage
 
 ```bash
-mise plugin install inko <this-repo-url>   # or: mise plugin link inko .
+mise plugin install inko https://github.com/oshanz/mise-inko   # or: mise plugin link inko .
 mise ls-remote inko
 mise install inko@latest
 mise use inko@0.22.0
