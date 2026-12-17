@@ -9,12 +9,13 @@ mise's tool directory.
 
 ## Requirements
 
-These must be installed and on your `PATH`. The plugin checks for them before downloading anything.
+These must be installed and on your `PATH`. The plugin checks for `cargo` and `cc` before downloading anything; a missing or wrong LLVM only fails during the build.
 
 | Tool          | Notes                                                      |
 | ------------- | ---------------------------------------------------------- |
 | `cargo`       | Rust toolchain                                             |
 | `cc`          | A C compiler/linker                                        |
+| `llvm-config` | The LLVM version Inko requires (18 for 0.22, same as ivm)  |
 
 See the [Inko installation docs](https://docs.inko-lang.org/manual/latest/getting-started/installation/) for
 platform-specific setup.
