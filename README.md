@@ -9,8 +9,6 @@ mise's tool directory.
 
 ## Requirements
 
-These must be installed and on your `PATH`. The plugin checks for `cargo` and `cc` before downloading anything; a missing or wrong LLVM only fails during the build.
-
 | Tool          | Notes                                                      |
 | ------------- | ---------------------------------------------------------- |
 | `cargo`       | Rust toolchain                                             |

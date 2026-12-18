@@ -8,7 +8,7 @@ function PLUGIN:PreInstall(ctx)
     end
 
     -- Fail before downloading anything if the build tools are missing.
-    for _, tool in ipairs({ "cargo", "cc" }) do
+    for _, tool in ipairs({ "cargo", "cc", "llvm-config" }) do
         if os.execute("command -v " .. tool .. " > /dev/null 2>&1") ~= 0 then
             error("Missing build dependency '" .. tool .. "': it must be installed and on PATH (see the README)")
         end
