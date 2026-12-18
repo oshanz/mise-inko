@@ -12,6 +12,23 @@ export INKO_RT=$path/lib/inko/runtime
 mkdir -p "$src"
 find "$path" -mindepth 1 -maxdepth 1 ! -name .src -exec mv {} "$src"/ \;
 
+# Inko needs LLVM 18: install it with Homebrew when missing, otherwise fail.
+if ! command -v llvm-config >/dev/null 2>&1; then
+    echo "llvm-config not found (Inko needs LLVM 18)."
+    if command -v brew >/dev/null 2>&1; then
+        echo "Installing llvm@18 with Homebrew..."
+        brew install llvm@18
+        # llvm@18 is keg-only, so point the build at it explicitly.
+        llvm_prefix=$(brew --prefix llvm@18)
+        export PATH="$llvm_prefix/bin:$PATH"
+        export LLVM_SYS_180_PREFIX=$llvm_prefix
+    else
+        echo "Missing 'llvm-config' (Inko needs LLVM 18) and Homebrew is not available." >&2
+        echo "Install LLVM 18 (e.g. 'apt install llvm-18-dev' or 'mise use conda:llvmdev@18') and retry." >&2
+        exit 1
+    fi
+fi
+
 cd "$src"
 if command -v cargo >/dev/null 2>&1; then
     cargo build --release --locked

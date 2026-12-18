@@ -7,19 +7,14 @@ function PLUGIN:PreInstall(ctx)
         error("Refusing to install an invalid Inko version: " .. version)
     end
 
-    -- Fail before downloading anything if the build tools are missing.
+    -- Fail before downloading anything if the C compiler is missing (LLVM is checked in build.sh).
     local hints = {
         cc = {
             "Missing 'cc' (a C compiler).",
             "apt install build-essential | dnf install gcc | xcode-select --install",
         },
-        ["llvm-config"] = {
-            "Missing 'llvm-config' (Inko 0.22 needs LLVM 18).",
-            "mise use conda:llvmdev@18",
-            "apt install llvm-18-dev | brew install llvm@18",
-        },
     }
-    for _, tool in ipairs({ "cc", "llvm-config" }) do
+    for _, tool in ipairs({ "cc" }) do
         if os.execute("command -v " .. tool .. " > /dev/null 2>&1") ~= 0 then
             local h = hints[tool]
             local msg = h[1] .. "\n  " .. h[2]
