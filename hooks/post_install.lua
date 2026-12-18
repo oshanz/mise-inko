@@ -31,7 +31,14 @@ function PLUGIN:PostInstall(ctx)
     )
 
     sh(
-        "cd '" .. src .. "' && INKO_STD='" .. std .. "' INKO_RT='" .. rt .. "' cargo build --release --locked",
+        "cd '"
+            .. src
+            .. "' && export INKO_STD='"
+            .. std
+            .. "' INKO_RT='"
+            .. rt
+            .. "' && build='cargo build --release --locked'"
+            .. " && if command -v cargo > /dev/null 2>&1; then $build; else mise exec rust@stable -- $build; fi",
         "Failed to build Inko with cargo (needs Rust and LLVM, see the Inko docs)"
     )
 
