@@ -18,7 +18,10 @@ jobs:
       - name: Install LLVM (needed to build Inko)
         run: |
           sudo apt-get update
-          sudo apt-get install -y llvm-dev libpolly-18-dev libclang-common-18-dev zlib1g-dev libzstd-dev
+          sudo apt-get install -y llvm-18 llvm-18-dev libpolly-18-dev libclang-common-18-dev libstdc++-12-dev zlib1g-dev libzstd-dev
+          # Pin llvm-sys and llvm-config to LLVM 18 whatever else the runner ships.
+          echo "LLVM_SYS_180_PREFIX=/usr/lib/llvm-18" >> "$GITHUB_ENV"
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
       - run: mise run ci
         env:
