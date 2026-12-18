@@ -3,12 +3,6 @@
 # and share/licenses/inko, then removes the source. Needs cargo (or mise-managed Rust) and a C toolchain.
 set -euo pipefail
 
-# mise captures hook output, so send ours straight to the terminal to stream it live.
-# Without a terminal (CI), output stays captured and post_install.lua prints it at the end.
-if { : >/dev/tty; } 2>/dev/null; then
-    exec >/dev/tty 2>&1
-fi
-
 path=$1
 src=$path/.src
 export INKO_STD=$path/lib/inko/std
@@ -33,6 +27,18 @@ if ! command -v llvm-config >/dev/null 2>&1; then
         echo "Install LLVM 18 (e.g. 'apt install llvm-18-dev' or 'mise use conda:llvmdev@18') and retry." >&2
         exit 1
     fi
+fi
+
+# Linking against LLVM needs libffi. On macOS the Homebrew one is keg-only, so
+# install it if missing and add it to the linker and pkg-config search paths.
+if [ "$(uname -s)" = Darwin ] && command -v brew >/dev/null 2>&1; then
+    if ! brew list libffi >/dev/null 2>&1; then
+        echo "libffi not found. Installing libffi with Homebrew..."
+        brew install libffi
+    fi
+    ffi_prefix=$(brew --prefix libffi)
+    export LIBRARY_PATH="$ffi_prefix/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
+    export PKG_CONFIG_PATH="$ffi_prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 fi
 
 cd "$src"
