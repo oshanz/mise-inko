@@ -20,7 +20,8 @@ function PLUGIN:Available(ctx)
         end
     end
 
-    -- The manifest lists newest first, but mise treats the last entry as "latest": sort ascending.
+    -- The manifest lists oldest first, but vfox plugins must return newest first (mise reverses
+    -- the list and treats the last entry as "latest"): sort descending.
     local function parts(v)
         local a, b, c = v:match("^(%d+)%.(%d+)%.(%d+)$")
         return tonumber(a), tonumber(b), tonumber(c)
@@ -29,11 +30,11 @@ function PLUGIN:Available(ctx)
         local a1, b1, c1 = parts(x.version)
         local a2, b2, c2 = parts(y.version)
         if a1 ~= a2 then
-            return a1 < a2
+            return a1 > a2
         elseif b1 ~= b2 then
-            return b1 < b2
+            return b1 > b2
         end
-        return c1 < c2
+        return c1 > c2
     end)
 
     return result
