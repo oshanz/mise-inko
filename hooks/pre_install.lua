@@ -8,9 +8,11 @@ function PLUGIN:PreInstall(ctx)
     end
 
     -- Fail before downloading anything if the build tools are missing.
+    local hints = { cargo = '"mise use rust"' }
     for _, tool in ipairs({ "cargo", "cc", "llvm-config" }) do
         if os.execute("command -v " .. tool .. " > /dev/null 2>&1") ~= 0 then
-            error("Missing build dependency '" .. tool .. "': it must be installed and on PATH (see the README)")
+            local hint = hints[tool]
+            error("Missing '" .. tool .. "'." .. (hint and (" Run: " .. hint .. " or see") or " See") .. " the README.")
         end
     end
 
