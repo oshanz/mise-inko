@@ -3,6 +3,12 @@
 # and share/licenses/inko, then removes the source. Needs cargo (or mise-managed Rust) and a C toolchain.
 set -euo pipefail
 
+# mise captures hook output, so send ours straight to the terminal to stream it live.
+# Without a terminal (CI), output stays captured and post_install.lua prints it at the end.
+if { : >/dev/tty; } 2>/dev/null; then
+    exec >/dev/tty 2>&1
+fi
+
 path=$1
 src=$path/.src
 export INKO_STD=$path/lib/inko/std

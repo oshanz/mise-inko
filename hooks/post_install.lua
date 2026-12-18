@@ -11,5 +11,7 @@ function PLUGIN:PostInstall(ctx)
         error("Refusing to install into an unsafe path: " .. path)
     end
 
-    cmd.exec("bash '" .. script .. "' '" .. path .. "'")
+    -- cmd.exec captures output instead of streaming it, so merge stderr and print it once the build ends.
+    local out = cmd.exec("bash '" .. script .. "' '" .. path .. "' 2>&1")
+    print(out)
 end
