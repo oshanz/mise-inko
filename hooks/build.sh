@@ -42,7 +42,8 @@ if [ "$(uname -s)" = Darwin ] && command -v brew >/dev/null 2>&1; then
 fi
 
 cd "$src"
-if command -v cargo >/dev/null 2>&1; then
+# Check that cargo runs, not just that it exists: a mise shim with no Rust version set is on PATH but fails.
+if cargo --version >/dev/null 2>&1; then
     cargo build --release --locked
 else
     mise exec rust@stable -- cargo build --release --locked
