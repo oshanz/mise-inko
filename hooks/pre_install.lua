@@ -20,6 +20,11 @@ function PLUGIN:PreInstall(ctx)
             "apt install llvm-18-dev | brew install llvm@18",
         },
     }
+    -- Install Rust automatically when cargo is missing.
+    if os.execute("command -v cargo > /dev/null 2>&1") ~= 0 then
+        print("cargo not found, installing Rust with mise...")
+        os.execute("mise use rust")
+    end
     for _, tool in ipairs({ "cargo", "cc", "llvm-config" }) do
         if os.execute("command -v " .. tool .. " > /dev/null 2>&1") ~= 0 then
             local h = hints[tool]
