@@ -12,6 +12,10 @@ function PLUGIN:PostInstall(ctx)
     end
 
     -- cmd.exec captures output instead of streaming it, so merge stderr and print it once the build ends.
-    local out = cmd.exec("bash '" .. script .. "' '" .. path .. "' 2>&1")
+    -- cmd.exec raises on a non-zero exit and drops the output, so catch it and show the build log.
+    local ok, out = pcall(cmd.exec, "bash '" .. script .. "' '" .. path .. "' 2>&1")
+    if not ok then
+        error("Inko build failed:\n" .. tostring(out))
+    end
     print(out)
 end
