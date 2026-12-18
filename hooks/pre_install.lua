@@ -8,11 +8,26 @@ function PLUGIN:PreInstall(ctx)
     end
 
     -- Fail before downloading anything if the build tools are missing.
-    local hints = { cargo = '"mise use rust"' }
+    local hints = {
+        cargo = { "Missing 'cargo' (the Rust toolchain).", "mise use rust" },
+        cc = {
+            "Missing 'cc' (a C compiler).",
+            "apt install build-essential | dnf install gcc | xcode-select --install",
+        },
+        ["llvm-config"] = {
+            "Missing 'llvm-config' (Inko 0.22 needs LLVM 18).",
+            "mise use conda:llvmdev@18",
+            "apt install llvm-18-dev | brew install llvm@18",
+        },
+    }
     for _, tool in ipairs({ "cargo", "cc", "llvm-config" }) do
         if os.execute("command -v " .. tool .. " > /dev/null 2>&1") ~= 0 then
-            local hint = hints[tool]
-            error("Missing '" .. tool .. "'." .. (hint and (" Run: " .. hint .. " or see") or " See") .. " the README.")
+            local h = hints[tool]
+            local msg = h[1] .. "\n  " .. h[2]
+            if h[3] then
+                msg = msg .. "\n  or: " .. h[3]
+            end
+            error(msg .. "\nSee the README for details.")
         end
     end
 
